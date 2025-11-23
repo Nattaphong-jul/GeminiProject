@@ -1,0 +1,67 @@
+package edu.gemini;
+
+import java.time.LocalDate;
+import java.util.Calendar;
+import java.util.Date;
+
+public class Main {
+    public static void main(String[] args) {
+        OCS ocs = new OCS();
+//        
+//        SciencePlan sp = new SciencePlan();
+//<<<<<<< HEAD
+//        sp.setName("This is a test science plan.");
+//        System.out.println(ocs.createSciencePlan(sp));
+//=======
+//        Astronomer as = new Astronomer();
+//        sp.setName("This is a test science plan.");
+//        System.out.println(ocs.createSciencePlan(sp, as));
+//>>>>>>> b54e050 (Updated the details of each method)
+
+
+        // Create Astronomer
+        Astronomer as = new Astronomer();
+        as.setId(1);
+        as.setInstitution("Mahidol University");
+        as.setFirstName("Rattee");
+        as.setLastName("Watperatam");
+        
+        
+
+        // Create a valid Science Plan
+        SciencePlan sp = new SciencePlan();
+        sp.setName("Galaxy Observation Plan");
+        sp.setFunding(99999999.9999);
+        sp.setObjective("Observe galaxy clusters for dark matter distribution analysis.");
+        
+        // Set start and end date using java.util.Date
+        Calendar cal = Calendar.getInstance();
+        cal.set(2025, Calendar.FEBRUARY, 1); // Month is 0-indexed
+        Date startDate = cal.getTime();
+        cal.set(2025, Calendar.FEBRUARY, 5);
+        Date endDate = cal.getTime();
+        sp.setStartDate(startDate);
+        sp.setEndDate(endDate);
+
+        sp.setTelescope("CHILE");  // Make sure this is a String, not enum
+        sp.setTarget("Gemini");
+
+        // Call createSciencePlan with proper args
+        String result = ocs.createSciencePlan(sp, as);
+
+        // Print result to console
+        System.out.println("Create Science Plan Result: " + result);
+        System.out.println("Created Plan Details: " + sp);
+
+        // Call createSciencePlan
+        String result1 = ocs.createSciencePlan(sp, as);
+
+        // Print output to console
+        System.out.println("=== Simulated Main Output ===");
+        System.out.println(result1);
+        System.out.println("Created By: " + sp.getCreator());
+        System.out.println("Plan Status: " + sp.getStatus());
+        System.out.println("Plan Name: " + sp.getName());
+        
+    }
+}

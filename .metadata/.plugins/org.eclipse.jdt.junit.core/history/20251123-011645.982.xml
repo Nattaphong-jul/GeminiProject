@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="TestCreateAnObservingProgram" project="ocs" tests="1" started="1" failures="0" errors="1" ignored="0">
+  <testsuite name="TestCreateAnObservingProgram" time="0.007" uniqueid="[engine:junit-jupiter]/[class:TestCreateAnObservingProgram]">
+    <testcase name="testCreateObservingProgramWithValidInputs" classname="TestCreateAnObservingProgram" time="0.007" displayname="testCreateObservingProgramWithValidInputs()" uniqueid="[engine:junit-jupiter]/[class:TestCreateAnObservingProgram]/[method:testCreateObservingProgramWithValidInputs()]">
+      <error>java.lang.Error: Unresolved compilation problems: 
+	The method setPlanNo(int) is undefined for the type AbstractSciencePlan
+	The method setName(String) is undefined for the type AbstractSciencePlan
+	The constructor ScienceObserver() is undefined
+	TelePositionPair cannot be resolved to a type
+	CASSEGRAIN cannot be resolved or is not a field
+	ARGON cannot be resolved or is not a field
+	MAUNA_KEA_SKY_EMISSION cannot be resolved or is not a field
+	CASSEGRAIN cannot be resolved or is not a field
+	ARGON cannot be resolved or is not a field
+	MAUNA_KEA_SKY_EMISSION cannot be resolved or is not a field
+
+	at TestCreateAnObservingProgram.testCreateObservingProgramWithValidInputs(TestCreateAnObservingProgram.java:17)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+</error>
+    </testcase>
+  </testsuite>
+</testrun>

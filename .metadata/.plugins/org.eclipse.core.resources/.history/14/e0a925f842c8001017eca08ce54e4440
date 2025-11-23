@@ -1,0 +1,40 @@
+package edu.gemini;
+
+public class Main {
+    public static void main(String[] args) {
+        OCS ocs = new OCS();
+//        
+//        SciencePlan sp = new SciencePlan();
+//<<<<<<< HEAD
+//        sp.setName("This is a test science plan.");
+//        System.out.println(ocs.createSciencePlan(sp));
+//=======
+//        Astronomer as = new Astronomer();
+//        sp.setName("This is a test science plan.");
+//        System.out.println(ocs.createSciencePlan(sp, as));
+//>>>>>>> b54e050 (Updated the details of each method)
+
+
+        // Create valid Science Plan
+        SciencePlan sp = new SciencePlan();
+        sp.setName("This is a test science plan.");
+        sp.setFunding(50000); // Required to pass validation
+
+        // Create Astronomer
+        Astronomer as = new Astronomer();
+        as.setFirstName("Test");
+        as.setLastName("User");
+        as.setInstitution("Test Institute");
+
+        // Call createSciencePlan
+        String result = ocs.createSciencePlan(sp, as);
+
+        // Print output to console
+        System.out.println("=== Simulated Main Output ===");
+        System.out.println(result);
+        System.out.println("Created By: " + sp.getCreator());
+        System.out.println("Plan Status: " + sp.getStatus());
+        System.out.println("Plan Name: " + sp.getName());
+        
+    }
+}

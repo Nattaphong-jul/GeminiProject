@@ -1,0 +1,58 @@
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+import edu.gemini.*;
+import edu.gemini.model.*;
+
+public class TestCreateAnObservingProgram {
+
+    @Test
+    void testCreateObservingProgramWithValidInputs() {
+        // Prepare input data
+        OCS ocs = new OCS();
+
+        // Mock Science Plan
+        AbstractSciencePlan sp = new SciencePlan();
+        sp.setPlanNo(1);
+        sp.setName("Test Plan");
+
+        // Observer
+        ScienceObserver so = new ScienceObserver();
+        so.setId(42);  // set this method in your class if not available
+
+        // TelePosition Pairs
+        AbstractTelePositionPair[] pairs = new AbstractTelePositionPair[1];
+        pairs[0] = new TelePositionPair(); // Create concrete class if needed
+
+        // Create observing program
+        ObservingProgram op = ocs.createObservingProgram(
+            sp,
+            "GNZ",                // opticsPrimary
+            4.0,                  // fStop
+            12.5,                 // opticsSecondaryRMS
+            35.0,                 // scienceFoldMirrorDegree
+            AbstractObservingProgramConfigs.FoldMirrorType.CASSEGRAIN, // foldMirrorType
+            2,                    // moduleContent
+            AbstractObservingProgramConfigs.CalibrationUnit.ARGON,
+            AbstractObservingProgramConfigs.LightType.MAUNA_KEA_SKY_EMISSION,
+            pairs,
+            so
+        );
+
+        // Assertions
+        assertNotNull(op);
+        assertEquals(sp, op.getSciencePlan());
+        assertEquals("GNZ", op.getOpticsPrimary());
+        assertEquals(4.0, op.getfStop());
+        assertEquals(12.5, op.getOpticsSecondaryRMS());
+        assertEquals(35.0, op.getScienceFoldMirrorDegree());
+        assertEquals(AbstractObservingProgramConfigs.FoldMirrorType.CASSEGRAIN, op.getScienceFoldMirrorType());
+        assertEquals(2, op.getModuleContent());
+        assertEquals(AbstractObservingProgramConfigs.CalibrationUnit.ARGON, op.getCalibrationUnit());
+        assertEquals(AbstractObservingProgramConfigs.LightType.MAUNA_KEA_SKY_EMISSION, op.getLightType());
+        assertEquals(pairs, op.getTelePositionPairs());
+        assertEquals(42, op.getObserverId());
+        assertEquals(AbstractSciencePlan.STATUS.CREATED, op.getStatus());  // Adjust if you used a different enum
+    }
+}

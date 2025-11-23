@@ -1,0 +1,43 @@
+package edu.gemini;
+
+import edu.gemini.model.AbstractSciencePlan;
+import java.util.Date;
+
+public class SciencePlan extends AbstractSciencePlan {
+    private String name;
+    private int planNo;
+    private String creator; // from astronomer
+    private double funding;
+    private String objective;
+    private Date startDate;
+    private Date endDate;
+    private String telescope; // Hawaii or Chile
+    private String target; // star from star catalogue
+    
+ // Data Processing
+    private String fileType;
+    private String fileQuality;
+    private String colorType;
+    private Double contrast;
+    private Double brightness;
+    private Double saturation;
+    private Double highlights;
+    private Double exposure;
+    private Double shadows;
+    private Double whites;
+    private Double blacks;
+    private Double luminance;
+    private Double hue;
+
+    private STATUS status;
+
+    
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}

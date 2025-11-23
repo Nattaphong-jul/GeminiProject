@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="TestCreateSciencePlan" project="ocs" tests="1" started="1" failures="1" errors="0" ignored="0">
+  <testsuite name="TestCreateSciencePlan" time="0.0" uniqueid="[engine:junit-jupiter]/[class:TestCreateSciencePlan]">
+    <testcase name="testCreateSciencePlan1" classname="TestCreateSciencePlan" time="0.0" displayname="testCreateSciencePlan1()" uniqueid="[engine:junit-jupiter]/[class:TestCreateSciencePlan]/[method:testCreateSciencePlan1()]">
+      <failure>
+        <expected>Test Science Plan</expected>
+        <actual>This is a test science plan.</actual>
+        org.opentest4j.AssertionFailedError: expected: &lt;Test Science Plan&gt; but was: &lt;This is a test science plan.&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at TestCreateSciencePlan.testCreateSciencePlan1(TestCreateSciencePlan.java:35)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+
+      </failure>
+    </testcase>
+  </testsuite>
+</testrun>
